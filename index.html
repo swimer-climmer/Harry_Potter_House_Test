@@ -4,122 +4,261 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hogwarts Sorting Hat</title>
+<title>Hogwarts - The Sorting Ceremony</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Crimson+Text:wght@400;600;700&display=swap');
+
+:root {
+  --gold: #e9c879;
+  --dark: #100d1c;
+  --panel: #211b30;
+}
+
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
   min-height: 100vh;
+  color: #f5e9d0;
+  background: #100d1c;
+  font-family: 'Crimson Text', Georgia, serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
   background:
-    radial-gradient(circle at top, #333052, #100e1d 75%);
-  color: #f6e8c6;
-  font-family: Georgia, serif;
+    radial-gradient(ellipse at 50% 0%, #51402c55, transparent 55%),
+    linear-gradient(#151020, #090811);
 }
 
-header {
-  text-align: center;
-  padding: 35px 15px 20px;
+* {
+  scrollbar-color: #8d7545 #171322;
 }
 
-header h1 {
-  font-size: clamp(32px, 6vw, 54px);
-  color: #e8c879;
-  text-shadow: 0 0 18px #b68c39;
-  margin-bottom: 10px;
+button {
+  font-family: 'Cinzel', serif;
+  cursor: pointer;
 }
 
-header p {
-  color: #d3c9ae;
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 22px;
+  border-bottom: 1px solid #8c7045;
+  background: #100d1ceF;
+  position: relative;
+  z-index: 5;
+}
+
+.logo {
+  font-family: 'Cinzel', serif;
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: var(--gold);
   font-size: 17px;
 }
 
+.sound {
+  background: #292238;
+  border: 1px solid #a88c55;
+  color: #f6dfad;
+  padding: 9px 13px;
+  border-radius: 7px;
+}
+
+.hero {
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  padding: 40px 15px 25px;
+  background:
+    linear-gradient(180deg, #17122499, #100d1c),
+    radial-gradient(ellipse at center, #68512e 0%, #282038 50%, #100d1c 100%);
+  overflow: hidden;
+}
+
+.hero h1 {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(35px, 7vw, 66px);
+  color: var(--gold);
+  margin: 0;
+  text-shadow: 0 0 25px #e7b64c66;
+  letter-spacing: 4px;
+}
+
+.hero p {
+  font-size: 20px;
+  color: #e4d5b9;
+  margin: 14px 0;
+}
+
+.hero-symbol {
+  font-size: 65px;
+  margin-bottom: 12px;
+  filter: drop-shadow(0 0 20px #f5d68a);
+}
+
+.candle {
+  position: absolute;
+  font-size: 26px;
+  animation: candleFloat 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 13px #ffce68);
+}
+
+.candle:nth-child(1) { left: 12%; top: 25%; }
+.candle:nth-child(2) { left: 27%; top: 55%; animation-delay: .5s; }
+.candle:nth-child(3) { right: 14%; top: 22%; animation-delay: 1s; }
+.candle:nth-child(4) { right: 28%; top: 56%; animation-delay: 1.5s; }
+
+@keyframes candleFloat {
+  0%,100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-16px) rotate(3deg); }
+}
+
+.sparkle {
+  position: fixed;
+  pointer-events: none;
+  color: #f5d98a;
+  animation: sparkle 3s linear infinite;
+  z-index: 0;
+}
+
+@keyframes sparkle {
+  0% { opacity: 0; transform: translateY(30px) scale(.3); }
+  40% { opacity: .9; }
+  100% { opacity: 0; transform: translateY(-120px) scale(1.2); }
+}
+
 .container {
-  max-width: 760px;
+  max-width: 850px;
   padding: 15px;
   margin: auto;
+  position: relative;
+  z-index: 1;
 }
 
 .panel {
-  background: rgba(32, 29, 48, .96);
-  border: 1px solid #8d7545;
-  border-radius: 18px;
+  background: linear-gradient(145deg, #292238, #1c1728);
+  border: 1px solid #806c47;
+  border-radius: 16px;
   padding: 30px;
-  box-shadow: 0 10px 40px #0008;
+  box-shadow: 0 15px 45px #0007;
   margin-bottom: 25px;
 }
 
-.hat {
-  font-size: 100px;
-  text-align: center;
-  animation: float 3s infinite ease-in-out;
-}
-
-@keyframes float {
-  50% { transform: translateY(-12px); }
-}
-
 h2 {
-  color: #e8c879;
+  font-family: 'Cinzel', serif;
+  color: var(--gold);
   text-align: center;
+  font-size: 25px;
 }
 
 .center { text-align: center; }
 
-button {
-  border: 1px solid #d5b86b;
-  background: #8d6935;
+.description {
+  font-size: 19px;
+  line-height: 1.7;
+  text-align: center;
+  color: #ded2bf;
+}
+
+.main-button {
+  background: linear-gradient(135deg, #a77c37, #70502a);
   color: white;
-  padding: 14px 24px;
-  font-size: 17px;
-  border-radius: 9px;
-  cursor: pointer;
-  font-family: Georgia, serif;
-  transition: .2s;
+  border: 1px solid #e3c477;
+  padding: 15px 24px;
+  border-radius: 8px;
+  font-size: 15px;
+  letter-spacing: 1px;
+  transition: .25s;
 }
 
-button:hover {
-  background: #b58b46;
-  transform: translateY(-2px);
+.main-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 22px #d4a84b66;
 }
 
-button:disabled {
-  opacity: .4;
-  cursor: not-allowed;
+.secondary {
+  background: #332b43;
+  color: #e7d7b8;
+  border: 1px solid #78664c;
+  padding: 12px 18px;
+  border-radius: 8px;
 }
 
-#startBtn {
+.hidden { display: none !important; }
+
+.house-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.house-card {
+  text-align: center;
+  border: 1px solid #75634b;
+  border-radius: 12px;
+  padding: 18px 7px;
+  background: #151321;
+  transition: .3s;
+}
+
+.house-card:hover {
+  transform: translateY(-7px);
+  border-color: var(--gold);
+}
+
+.house-card .animal {
+  font-size: 39px;
+}
+
+.house-card strong {
   display: block;
-  margin: 25px auto 0;
+  margin-top: 10px;
+  font-family: 'Cinzel', serif;
+  font-size: 12px;
 }
 
 .question-number {
   text-align: center;
-  color: #c6b27e;
-  margin-bottom: 15px;
+  color: var(--gold);
+  font-family: 'Cinzel', serif;
+  margin-bottom: 12px;
 }
 
 .progress {
   height: 9px;
-  background: #484052;
+  background: #100d1b;
   border-radius: 20px;
   overflow: hidden;
-  margin-bottom: 30px;
+  margin: 20px 0 30px;
 }
 
 .progress-fill {
   height: 100%;
-  background: #d5b86b;
   width: 0%;
-  transition: width .3s;
+  background: linear-gradient(90deg, #b28a44, #f5df9b);
+  transition: width .4s;
 }
 
 .question {
-  font-size: 25px;
+  font-family: 'Cinzel', serif;
+  font-size: clamp(20px, 4vw, 27px);
   text-align: center;
-  line-height: 1.5;
-  margin: 25px 0;
+  line-height: 1.6;
+  margin: 30px 0;
 }
 
 .answers {
@@ -129,84 +268,117 @@ button:disabled {
 
 .answer {
   width: 100%;
-  text-align: left;
-  background: #373247;
-  border: 1px solid #70627c;
+  background: #332c42;
+  color: #f0e3cb;
+  border: 1px solid #71617c;
+  border-radius: 9px;
   padding: 17px;
-  line-height: 1.4;
+  font-family: 'Crimson Text', serif;
+  font-size: 18px;
+  text-align: left;
+  transition: .2s;
 }
 
-.answer:hover {
-  background: #514464;
+.answer:hover:not(:disabled) {
+  background: #51405e;
+  border-color: var(--gold);
+  transform: translateX(4px);
+}
+
+.answer:disabled {
+  cursor: default;
+  opacity: .75;
 }
 
 .answer.selected {
-  background: #80663d;
-  border-color: #e8c879;
+  background: #786039;
+  border-color: #f1d48a;
 }
 
-.hidden { display: none !important; }
-
-.reveal {
+.feedback {
+  min-height: 28px;
   text-align: center;
-  padding: 20px 0;
+  color: var(--gold);
+  font-size: 18px;
+  margin-top: 18px;
 }
 
-.reveal .big {
-  font-size: 110px;
-  animation: appear 1.5s;
+.hat-animation {
+  font-size: 125px;
+  text-align: center;
+  animation: hatWiggle 1.2s infinite;
+  filter: drop-shadow(0 0 20px #e9c87966);
 }
 
-@keyframes appear {
-  from { opacity: 0; transform: scale(.2) rotate(-30deg); }
-  to { opacity: 1; transform: scale(1) rotate(0); }
+@keyframes hatWiggle {
+  0%,100% { transform: rotate(-5deg) scale(1); }
+  50% { transform: rotate(5deg) scale(1.08); }
 }
 
-.house-symbol {
-  font-size: 85px;
-  margin: 15px;
+.reveal-title {
+  font-family: 'Cinzel', serif;
+  color: var(--gold);
+  text-align: center;
+  letter-spacing: 3px;
 }
 
-.house-name {
-  font-size: 44px;
-  margin: 10px;
+.result-panel {
+  border-width: 2px;
+  transition: background .8s;
 }
 
-.description {
+.result-symbol {
+  font-size: 105px;
+  text-align: center;
+  margin: 20px 0;
+  filter: drop-shadow(0 0 20px #ffffff33);
+}
+
+.result-name {
+  text-align: center;
+  font-family: 'Cinzel', serif;
+  font-size: clamp(35px, 8vw, 53px);
+  font-weight: 900;
+  margin: 10px 0 20px;
+}
+
+.result-description {
+  font-size: 19px;
   line-height: 1.8;
-  color: #ded6c5;
-  font-size: 17px;
   text-align: center;
+  max-width: 650px;
+  margin: auto;
 }
 
 .traits {
   display: flex;
-  flex-wrap: wrap;
   justify-content: center;
+  flex-wrap: wrap;
   gap: 10px;
-  margin: 22px 0;
+  margin: 25px 0;
 }
 
 .trait {
-  background: #373247;
-  border: 1px solid #8d7545;
-  padding: 9px 15px;
+  border: 1px solid #b49a62;
+  padding: 10px 17px;
   border-radius: 30px;
+  background: #16132199;
 }
 
 .score-row {
-  margin: 18px 0;
+  margin: 20px 0;
 }
 
 .score-label {
   display: flex;
   justify-content: space-between;
-  margin-bottom: 7px;
+  font-size: 17px;
+  margin-bottom: 8px;
 }
 
 .score-bar {
-  height: 12px;
-  background: #4a4553;
+  height: 13px;
+  background: #100d1b;
   border-radius: 20px;
   overflow: hidden;
 }
@@ -214,300 +386,402 @@ button:disabled {
 .score-fill {
   height: 100%;
   width: 0;
-  transition: width 1s;
+  transition: width 1.5s ease;
+}
+
+.result-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 30px;
 }
 
 footer {
   text-align: center;
-  color: #958b9c;
-  padding: 20px;
-  font-size: 13px;
+  color: #8e8295;
+  padding: 30px 15px;
+  font-size: 14px;
 }
 
-@media(max-width:500px) {
+@media(max-width:550px) {
+  .house-grid { grid-template-columns: repeat(2,1fr); }
   .panel { padding: 20px; }
-  .question { font-size: 21px; }
+  .hero { min-height: 260px; }
+  .topbar { padding: 12px; }
 }
 </style>
 </head>
 
 <body>
 
-<header>
-  <h1>⚡ HOGWARTS ⚡</h1>
-  <p>The Sorting Hat Awaits You...</p>
-</header>
+<div class="topbar">
+  <div class="logo">⚡ HOGWARTS</div>
+  <button class="sound" id="soundButton" onclick="toggleSound()">
+    🔊 Sound ON
+  </button>
+</div>
+
+<div class="hero">
+  <div class="candle">🕯️</div>
+  <div class="candle">🕯️</div>
+  <div class="candle">🕯️</div>
+  <div class="candle">🕯️</div>
+
+  <div class="hero-symbol">🏰</div>
+  <h1>THE SORTING CEREMONY</h1>
+  <p>Four houses. One destiny. Where do you belong?</p>
+</div>
 
 <main class="container">
 
+<!-- INTRO -->
+
 <section class="panel" id="intro">
-  <div class="hat">🎩</div>
-  <h2>Welcome to the Sorting Ceremony</h2>
 
-  <p class="description">
-    Four houses. Four different paths.
-    One will become your home.
-    Answer honestly, trust your instincts,
-    and discover where you belong.
-  </p>
+<h2>Welcome to the Great Hall</h2>
 
-  <p class="center">
-    The Sorting Hat sees more than you think...
-  </p>
+<p class="description">
+The candles are floating, the feast is prepared,
+and the Sorting Hat is waiting.
+</p>
 
-  <button id="startBtn" onclick="startQuiz()">
-    BEGIN SORTING CEREMONY ✨
-  </button>
+<div class="house-grid">
+
+<div class="house-card">
+<div class="animal">🦁</div>
+<strong style="color:#df6157">GRYFFINDOR</strong>
+</div>
+
+<div class="house-card">
+<div class="animal">🐍</div>
+<strong style="color:#58bd87">SLYTHERIN</strong>
+</div>
+
+<div class="house-card">
+<div class="animal">🦅</div>
+<strong style="color:#79a9e6">RAVENCLAW</strong>
+</div>
+
+<div class="house-card">
+<div class="animal">🦡</div>
+<strong style="color:#e7c35d">HUFFLEPUFF</strong>
+</div>
+
+</div>
+
+<p class="description">
+Answer 25 questions about your personality.
+There are no right or wrong answers.
+The Sorting Hat will determine which house
+matches your personality best.
+</p>
+
+<div class="center">
+<button class="main-button" onclick="startQuiz()">
+BEGIN THE CEREMONY ✨
+</button>
+</div>
+
 </section>
+
+<!-- QUESTIONS -->
 
 <section class="panel hidden" id="quiz">
 
-  <div class="question-number">
-    Question <span id="number">1</span> of 20
-  </div>
+<div class="question-number">
+QUESTION <span id="number">1</span> OF 25
+</div>
 
-  <div class="progress">
-    <div class="progress-fill" id="progress"></div>
-  </div>
+<div class="progress">
+<div class="progress-fill" id="progress"></div>
+</div>
 
-  <div class="question" id="question"></div>
+<div class="question" id="question"></div>
 
-  <div class="answers" id="answers"></div>
+<div class="answers" id="answers"></div>
 
-  <p class="center" id="feedback"></p>
+<div class="feedback" id="feedback"></div>
 
 </section>
+
+<!-- SORTING ANIMATION -->
 
 <section class="panel hidden" id="sorting">
-  <div class="reveal">
-    <div class="big">🎩</div>
-    <h2>The Sorting Hat is thinking...</h2>
-    <p id="sortingText">Hmm... interesting...</p>
-  </div>
+
+<div class="hat-animation">🎩</div>
+
+<h2 class="reveal-title">THE SORTING HAT</h2>
+
+<p class="description" id="sortingText">
+Hmm... what do we have here?
+</p>
+
 </section>
 
-<section class="panel hidden" id="result">
-  <div class="reveal">
-    <div class="house-symbol" id="symbol"></div>
-    <h2>THE SORTING HAT HAS DECIDED!</h2>
-    <div class="house-name" id="houseName"></div>
-    <p class="description" id="description"></p>
-    <div class="traits" id="traits"></div>
-  </div>
+<!-- RESULTS -->
 
-  <h2>Your House Breakdown</h2>
-  <div id="scores"></div>
+<section class="panel result-panel hidden" id="result">
 
-  <p class="center" id="tieText"></p>
+<div class="reveal-title">THE HAT HAS SPOKEN</div>
 
-  <div class="center">
-    <button onclick="restart()">🔮 Take the Quiz Again</button>
-  </div>
+<div class="result-symbol" id="symbol"></div>
+
+<div class="result-name" id="houseName"></div>
+
+<p class="result-description" id="description"></p>
+
+<div class="traits" id="traits"></div>
+
+<hr style="border-color:#716044;margin:30px 0">
+
+<h2>Your Magical Personality Breakdown</h2>
+
+<div id="scores"></div>
+
+<p class="center" id="tieText"></p>
+
+<div class="result-buttons">
+<button class="main-button" onclick="restart()">
+🔮 TAKE THE TEST AGAIN
+</button>
+<button class="secondary" onclick="shareResult()">
+📜 SHARE MY HOUSE
+</button>
+</div>
+
 </section>
 
 </main>
 
 <footer>
-  A fan-made Hogwarts personality quiz.
-  Not affiliated with the Harry Potter franchise.
+A fan-made Harry Potter personality experience.
+Not affiliated with or endorsed by Warner Bros. or the Harry Potter franchise.
 </footer>
 
 <script>
 
+// =============================
+// HOUSE INFORMATION
+// =============================
+
 const houses = {
-  gryffindor: {
-    name: "Gryffindor",
-    symbol: "🦁",
-    color: "#b83b32",
-    traits: ["Brave", "Daring", "Determined", "Chivalrous"],
-    description:
-      "You belong in Gryffindor! You have a courageous spirit and are willing to stand up for what you believe in. You face challenges head-on, even when things get difficult. You value bravery, loyalty, and doing what is right."
-  },
 
-  slytherin: {
-    name: "Slytherin",
-    symbol: "🐍",
-    color: "#25845c",
-    traits: ["Ambitious", "Clever", "Resourceful", "Determined"],
-    description:
-      "You belong in Slytherin! You are ambitious, strategic, and know how to make things happen. You think ahead, recognize opportunities, and are determined to achieve your goals. You value resourcefulness and loyalty to those close to you."
-  },
+gryffindor: {
+name:"Gryffindor",
+symbol:"🦁",
+color:"#b83b32",
+traits:["Bravery","Courage","Determination","Chivalry"],
+description:
+"You belong in Gryffindor! Your courage and determination set you apart. You are willing to stand up for what you believe in, even when it is difficult. You value bravery, friendship, and doing what is right."
+},
 
-  ravenclaw: {
-    name: "Ravenclaw",
-    symbol: "🦅",
-    color: "#477cb9",
-    traits: ["Intelligent", "Creative", "Curious", "Original"],
-    description:
-      "You belong in Ravenclaw! You have a curious mind and love discovering new things. You enjoy solving problems, thinking creatively, and exploring ideas. You value wisdom, imagination, and independent thinking."
-  },
+slytherin: {
+name:"Slytherin",
+symbol:"🐍",
+color:"#25845c",
+traits:["Ambition","Resourcefulness","Cleverness","Determination"],
+description:
+"You belong in Slytherin! You are ambitious, strategic, and resourceful. You know how to recognize opportunities and work toward your goals. You value determination, cleverness, and the people closest to you."
+},
 
-  hufflepuff: {
-    name: "Hufflepuff",
-    symbol: "🦡",
-    color: "#c69a35",
-    traits: ["Loyal", "Patient", "Fair", "Hardworking"],
-    description:
-      "You belong in Hufflepuff! You have a kind heart and believe in treating others fairly. You are dependable, hardworking, and value genuine friendships. You believe that kindness and dedication are just as powerful as any spell."
-  }
+ravenclaw: {
+name:"Ravenclaw",
+symbol:"🦅",
+color:"#477cb9",
+traits:["Wisdom","Creativity","Curiosity","Originality"],
+description:
+"You belong in Ravenclaw! Your mind is always exploring. You enjoy learning, solving mysteries, and discovering new ideas. You value intelligence, creativity, and independent thinking."
+},
+
+hufflepuff: {
+name:"Hufflepuff",
+symbol:"🦡",
+color:"#c69a35",
+traits:["Loyalty","Patience","Fairness","Hard Work"],
+description:
+"You belong in Hufflepuff! You have a loyal and caring spirit. You believe in treating people fairly and being there for others. You value friendship, patience, kindness, and dedication."
+}
+
 };
 
-// Every answer contributes to one house.
-// Questions are randomized to make repeated attempts less predictable.
+// =============================
+// PERSONALITY QUESTIONS
+// =============================
 
 const questions = [
+
 {
-q:"You discover a mysterious door that nobody else has noticed. What do you do?",
+q:"You find a mysterious door hidden behind a tapestry. What do you do?",
 a:[
-["Open it immediately. Adventure awaits!","gryffindor"],
-["Figure out how to open it without anyone noticing.","slytherin"],
-["Study the symbols and solve the mystery first.","ravenclaw"],
-["Find someone to explore it with you.","hufflepuff"]
+["Open it immediately. I love adventure!","gryffindor"],
+["Look for a way to use the discovery to my advantage.","slytherin"],
+["Study the door and its strange symbols first.","ravenclaw"],
+["Find a friend to explore it with me.","hufflepuff"]
 ]},
+
 {
-q:"Which quality do you admire most in another person?",
+q:"Which quality matters most to you?",
 a:[
 ["Courage","gryffindor"],
 ["Ambition","slytherin"],
-["Intelligence","ravenclaw"],
-["Kindness","hufflepuff"]
+["Wisdom","ravenclaw"],
+["Loyalty","hufflepuff"]
 ]},
+
 {
-q:"You have one free day at Hogwarts. Where would you go?",
+q:"You have a free afternoon at Hogwarts. Where do you go?",
 a:[
 ["Explore the Forbidden Forest.","gryffindor"],
-["Discover a secret passage.","slytherin"],
-["Spend hours in the library.","ravenclaw"],
-["Relax with friends in the courtyard.","hufflepuff"]
+["Search for secret passageways.","slytherin"],
+["Spend time in the library.","ravenclaw"],
+["Visit the greenhouses.","hufflepuff"]
 ]},
+
 {
-q:"What would you do if someone was being bullied?",
+q:"Someone is being treated unfairly. What do you do?",
 a:[
-["Stand up to the bully immediately.","gryffindor"],
-["Find a clever way to stop them.","slytherin"],
-["Figure out why it is happening and solve it.","ravenclaw"],
-["Comfort the person and make sure they are okay.","hufflepuff"]
+["Stand up for them immediately.","gryffindor"],
+["Find a clever way to stop it.","slytherin"],
+["Figure out the best solution.","ravenclaw"],
+["Make sure they know they are not alone.","hufflepuff"]
 ]},
+
 {
-q:"Which magical item would you choose?",
+q:"Which magical object would you choose?",
 a:[
-["A sword that protects the innocent.","gryffindor"],
-["A ring that grants great influence.","slytherin"],
-["A book containing all the world's secrets.","ravenclaw"],
-["A necklace that brings good fortune to friends.","hufflepuff"]
+["A sword that protects others.","gryffindor"],
+["A ring that gives you influence.","slytherin"],
+["A book of forgotten knowledge.","ravenclaw"],
+["A magical item that helps your friends.","hufflepuff"]
 ]},
+
 {
 q:"What is your biggest strength?",
 a:[
 ["I am brave when it matters.","gryffindor"],
-["I never give up on my goals.","slytherin"],
-["I can solve difficult problems.","ravenclaw"],
-["People can always count on me.","hufflepuff"]
+["I am determined to succeed.","slytherin"],
+["I am good at solving problems.","ravenclaw"],
+["I am someone people can depend on.","hufflepuff"]
 ]},
+
 {
-q:"Which subject sounds the most interesting?",
+q:"Which Hogwarts class sounds best?",
 a:[
-["Defense Against the Dark Arts","gryffindor"],
-["Potions","slytherin"],
-["Charms and Ancient Runes","ravenclaw"],
-["Herbology","hufflepuff"]
+["Defense Against the Dark Arts.","gryffindor"],
+["Potions.","slytherin"],
+["Ancient Runes.","ravenclaw"],
+["Herbology.","hufflepuff"]
 ]},
+
 {
-q:"You are competing in a difficult competition. What matters most?",
+q:"You enter a competition. What matters most?",
 a:[
-["Having the courage to try.","gryffindor"],
-["Winning and proving yourself.","slytherin"],
-["Using the smartest strategy.","ravenclaw"],
-["Doing your best and enjoying the experience.","hufflepuff"]
+["Having the courage to compete.","gryffindor"],
+["Winning and achieving my goal.","slytherin"],
+["Finding the smartest strategy.","ravenclaw"],
+["Doing my best and enjoying it.","hufflepuff"]
 ]},
+
 {
-q:"What would your friends most likely say about you?",
+q:"What would your friends say about you?",
 a:[
-["Fearless","gryffindor"],
-["Determined","slytherin"],
-["Thoughtful","ravenclaw"],
-["Trustworthy","hufflepuff"]
+["Fearless.","gryffindor"],
+["Driven.","slytherin"],
+["Curious.","ravenclaw"],
+["Trustworthy.","hufflepuff"]
 ]},
+
 {
-q:"You find a wallet full of gold coins. What do you do?",
+q:"You discover a lost bag of gold. What do you do?",
 a:[
-["Return it, even if nobody is watching.","gryffindor"],
-["Find out who owns it and whether there is a reward.","slytherin"],
-["Investigate whose wallet it is.","ravenclaw"],
-["Try to return it to its owner immediately.","hufflepuff"]
+["Return it because it is the right thing.","gryffindor"],
+["Investigate who owns it and what happened.","slytherin"],
+["Look for clues to identify its owner.","ravenclaw"],
+["Try to return it to its owner.","hufflepuff"]
 ]},
+
 {
-q:"Which would you rather be remembered for?",
+q:"What would you most like to be remembered for?",
 a:[
-["Doing something incredibly brave.","gryffindor"],
-["Achieving something extraordinary.","slytherin"],
-["Discovering something nobody knew.","ravenclaw"],
-["Making the world better for others.","hufflepuff"]
+["Being brave.","gryffindor"],
+["Accomplishing something incredible.","slytherin"],
+["Discovering something important.","ravenclaw"],
+["Helping people.","hufflepuff"]
 ]},
+
 {
-q:"A difficult problem appears. Your first instinct is to...",
+q:"You face a difficult problem. What is your first instinct?",
 a:[
 ["Take action.","gryffindor"],
-["Find the fastest way to succeed.","slytherin"],
+["Find the most effective solution.","slytherin"],
 ["Analyze every possibility.","ravenclaw"],
 ["Work through it patiently.","hufflepuff"]
 ]},
+
 {
-q:"Which magical creature would you most want as a companion?",
+q:"Which magical creature would you choose?",
 a:[
-["A phoenix","gryffindor"],
-["A dragon","slytherin"],
-["An intelligent owl","ravenclaw"],
-["A friendly Niffler","hufflepuff"]
+["A phoenix.","gryffindor"],
+["A dragon.","slytherin"],
+["A clever owl.","ravenclaw"],
+["A Niffler.","hufflepuff"]
 ]},
+
 {
-q:"What annoys you the most?",
+q:"What bothers you most?",
 a:[
-["Cowardice","gryffindor"],
-["Wasted potential","slytherin"],
-["Ignorance","ravenclaw"],
-["Cruelty","hufflepuff"]
+["Cowardice.","gryffindor"],
+["Wasted potential.","slytherin"],
+["Ignorance.","ravenclaw"],
+["Cruelty.","hufflepuff"]
 ]},
+
 {
-q:"If you could master one magical skill, which would you choose?",
+q:"Which magical ability would you choose?",
 a:[
-["Protective magic","gryffindor"],
-["Powerful spells","slytherin"],
-["Extremely advanced magic","ravenclaw"],
-["Healing magic","hufflepuff"]
+["Powerful protective magic.","gryffindor"],
+["The ability to master difficult spells.","slytherin"],
+["The ability to understand every language.","ravenclaw"],
+["The ability to heal others.","hufflepuff"]
 ]},
+
 {
-q:"How do you usually make an important decision?",
+q:"How do you make important decisions?",
 a:[
-["Follow my instincts.","gryffindor"],
-["Think about the outcome and what I want.","slytherin"],
-["Gather information and compare options.","ravenclaw"],
-["Consider how it affects everyone.","hufflepuff"]
+["Trust my instincts.","gryffindor"],
+["Think about the outcome I want.","slytherin"],
+["Gather information first.","ravenclaw"],
+["Consider everyone involved.","hufflepuff"]
 ]},
+
 {
-q:"What would you do if you were lost in a magical forest?",
+q:"You are lost in a magical forest. What do you do?",
 a:[
 ["Keep moving and face whatever comes.","gryffindor"],
-["Look for an advantage or useful resources.","slytherin"],
-["Study the surroundings to find a way out.","ravenclaw"],
-["Stay calm and find a safe place to wait.","hufflepuff"]
+["Look for useful resources and an advantage.","slytherin"],
+["Study your surroundings for clues.","ravenclaw"],
+["Stay calm and find a safe place.","hufflepuff"]
 ]},
+
 {
-q:"Which sounds most like your dream?",
+q:"What sounds like your ideal future?",
 a:[
-["Going on an unforgettable adventure.","gryffindor"],
-["Building something successful and meaningful.","slytherin"],
-["Learning everything about something fascinating.","ravenclaw"],
-["Having a happy life surrounded by people I love.","hufflepuff"]
+["An unforgettable adventure.","gryffindor"],
+["Achieving great success.","slytherin"],
+["Discovering amazing things.","ravenclaw"],
+["A happy life surrounded by loved ones.","hufflepuff"]
 ]},
+
 {
-q:"What is most important when working with a team?",
+q:"What matters most in a team?",
 a:[
-["Being willing to take risks.","gryffindor"],
-["Having a clear goal and plan.","slytherin"],
-["Having good ideas.","ravenclaw"],
-["Trusting one another.","hufflepuff"]
+["Courage.","gryffindor"],
+["A strong plan.","slytherin"],
+["Creative ideas.","ravenclaw"],
+["Trust.","hufflepuff"]
 ]},
+
 {
 q:"The Sorting Hat asks what you want most. What do you say?",
 a:[
@@ -515,26 +789,152 @@ a:[
 ["I want to accomplish great things.","slytherin"],
 ["I want to understand the world.","ravenclaw"],
 ["I want to make a difference.","hufflepuff"]
+]},
+
+{
+q:"Which place would you most like to visit?",
+a:[
+["A dangerous mountain full of adventures.","gryffindor"],
+["An ancient castle full of secrets.","slytherin"],
+["A forgotten magical library.","ravenclaw"],
+["A beautiful enchanted garden.","hufflepuff"]
+]},
+
+{
+q:"What would you do with an unexpected day off?",
+a:[
+["Try something exciting and new.","gryffindor"],
+["Work toward a personal goal.","slytherin"],
+["Learn something interesting.","ravenclaw"],
+["Spend time with people I care about.","hufflepuff"]
+]},
+
+{
+q:"Which statement sounds most like you?",
+a:[
+["I would rather try and fail than never try.","gryffindor"],
+["I always look for ways to improve.","slytherin"],
+["There is always something new to learn.","ravenclaw"],
+["Small acts of kindness matter.","hufflepuff"]
+]},
+
+{
+q:"If you could change one thing about the world, what would it be?",
+a:[
+["Give everyone the courage to stand up for what is right.","gryffindor"],
+["Give everyone the opportunity to achieve their potential.","slytherin"],
+["Make knowledge accessible to everyone.","ravenclaw"],
+["Make everyone feel accepted and cared for.","hufflepuff"]
+]},
+
+{
+q:"What would you do if you found out a close friend had broken an important rule?",
+a:[
+["Help them face the consequences.","gryffindor"],
+["Help them figure out their next move.","slytherin"],
+["Understand exactly what happened first.","ravenclaw"],
+["Support them while encouraging them to make things right.","hufflepuff"]
 ]}
+
 ];
+
+// =============================
+// GAME STATE
+// =============================
 
 let current = 0;
 let scores = {};
 let selectedQuestions = [];
 let answered = false;
+let soundOn = true;
+let audioContext = null;
+let winningHouse = "";
 
 function resetScores() {
   scores = {
-    gryffindor: 0,
-    slytherin: 0,
-    ravenclaw: 0,
-    hufflepuff: 0
+    gryffindor:0,
+    slytherin:0,
+    ravenclaw:0,
+    hufflepuff:0
   };
 }
 
 function shuffle(array) {
   return [...array].sort(() => Math.random() - .5);
 }
+
+function hideAll() {
+  ["intro","quiz","sorting","result"].forEach(id => {
+    document.getElementById(id).classList.add("hidden");
+  });
+}
+
+// =============================
+// MAGICAL SPARKLES
+// =============================
+
+function createSparkle() {
+  const sparkle = document.createElement("div");
+  sparkle.className = "sparkle";
+  sparkle.textContent = Math.random() > .5 ? "✦" : "✧";
+
+  sparkle.style.left = Math.random()*100+"vw";
+  sparkle.style.top = Math.random()*100+"vh";
+  sparkle.style.fontSize = (10+Math.random()*20)+"px";
+  sparkle.style.animationDuration = (2+Math.random()*4)+"s";
+
+  document.body.appendChild(sparkle);
+
+  setTimeout(() => sparkle.remove(),5000);
+}
+
+setInterval(createSparkle,450);
+
+// =============================
+// SOUND EFFECTS
+// =============================
+
+function playTone(freq,duration=.15,type="sine") {
+  if(!soundOn) return;
+
+  try {
+    audioContext ??= new (window.AudioContext || window.webkitAudioContext)();
+
+    if(audioContext.state === "suspended") {
+      audioContext.resume();
+    }
+
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.type = type;
+    oscillator.frequency.value = freq;
+
+    gain.gain.setValueAtTime(.08,audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(
+      .001,audioContext.currentTime+duration
+    );
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime+duration);
+  } catch(e) {}
+}
+
+function toggleSound() {
+  soundOn = !soundOn;
+
+  document.getElementById("soundButton").textContent =
+    soundOn ? "🔊 Sound ON":"🔇 Sound OFF";
+
+  if(soundOn) playTone(600);
+}
+
+// =============================
+// QUIZ
+// =============================
 
 function startQuiz() {
   current = 0;
@@ -543,11 +943,10 @@ function startQuiz() {
 
   selectedQuestions = shuffle(questions);
 
-  document.getElementById("intro").classList.add("hidden");
-  document.getElementById("result").classList.add("hidden");
-  document.getElementById("sorting").classList.add("hidden");
+  hideAll();
   document.getElementById("quiz").classList.remove("hidden");
 
+  playTone(550);
   showQuestion();
 }
 
@@ -556,17 +955,22 @@ function showQuestion() {
 
   const item = selectedQuestions[current];
 
-  document.getElementById("number").textContent = current + 1;
+  document.getElementById("number").textContent = current+1;
+
   document.getElementById("progress").style.width =
-    (current / selectedQuestions.length * 100) + "%";
+    (current/questions.length*100)+"%";
 
   document.getElementById("question").textContent = item.q;
+
+  document.getElementById("feedback").textContent =
+    "Trust your instincts...";
 
   const answers = document.getElementById("answers");
   answers.innerHTML = "";
 
   shuffle(item.a).forEach(answer => {
     const button = document.createElement("button");
+
     button.className = "answer";
     button.textContent = answer[0];
 
@@ -574,13 +978,11 @@ function showQuestion() {
 
     answers.appendChild(button);
   });
-
-  document.getElementById("feedback").textContent =
-    "Choose the answer that feels most like you.";
 }
 
 function selectAnswer(house,button) {
   if(answered) return;
+
   answered = true;
 
   scores[house]++;
@@ -592,12 +994,14 @@ function selectAnswer(house,button) {
   });
 
   document.getElementById("feedback").textContent =
-    "✨ The Sorting Hat is listening...";
+    "✨ The Sorting Hat has heard you...";
+
+  playTone(650,.2);
 
   setTimeout(() => {
     current++;
 
-    if(current < selectedQuestions.length) {
+    if(current < questions.length) {
       showQuestion();
     } else {
       revealSorting();
@@ -605,16 +1009,22 @@ function selectAnswer(house,button) {
   },450);
 }
 
+// =============================
+// SORTING HAT
+// =============================
+
 function revealSorting() {
-  document.getElementById("quiz").classList.add("hidden");
+  hideAll();
+
   document.getElementById("sorting").classList.remove("hidden");
 
   const phrases = [
-    "Hmm... interesting...",
-    "I see courage... but also ambition...",
-    "Such a curious mind...",
-    "A loyal heart, perhaps...",
-    "I know exactly where you belong!"
+    "Hmm... a difficult decision...",
+    "I see courage and determination...",
+    "A curious mind, perhaps...",
+    "There is ambition here...",
+    "And a very loyal heart...",
+    "I think I know exactly where you belong!"
   ];
 
   let index = 0;
@@ -622,26 +1032,48 @@ function revealSorting() {
   const text = document.getElementById("sortingText");
   text.textContent = phrases[0];
 
+  playTone(160,.7,"triangle");
+
   const interval = setInterval(() => {
     index++;
+
     text.textContent = phrases[index];
 
-    if(index === phrases.length-1) {
+    playTone(200+index*60,.25,"triangle");
+
+    if(index >= phrases.length-1) {
       clearInterval(interval);
-      setTimeout(showResult,1200);
+
+      setTimeout(() => {
+        showResult();
+      },1300);
     }
   },1100);
 }
 
+// =============================
+// RESULTS
+// =============================
+
 function showResult() {
-  document.getElementById("sorting").classList.add("hidden");
+  hideAll();
+
   document.getElementById("result").classList.remove("hidden");
 
   const sorted = Object.entries(scores).sort((a,b) => b[1]-a[1]);
+
   const winner = sorted[0][0];
   const house = houses[winner];
 
+  winningHouse = house.name;
+
   const tied = sorted.filter(item => item[1] === sorted[0][1]).length > 1;
+
+  const panel = document.getElementById("result");
+
+  panel.style.borderColor = house.color;
+  panel.style.background =
+    `linear-gradient(145deg, ${house.color}55, #1c1728 70%)`;
 
   document.getElementById("symbol").textContent = house.symbol;
 
@@ -652,7 +1084,9 @@ function showResult() {
     house.description;
 
   document.getElementById("traits").innerHTML =
-    house.traits.map(t => `<span class="trait">${t}</span>`).join("");
+    house.traits.map(t =>
+      `<span class="trait">${t}</span>`
+    ).join("");
 
   const total = questions.length;
 
@@ -667,9 +1101,11 @@ function showResult() {
             <strong>${h.symbol} ${h.name}</strong>
             <span>${percent}%</span>
           </div>
+
           <div class="score-bar">
             <div class="score-fill"
-              style="width:${percent}%;background:${h.color}">
+              data-width="${percent}"
+              style="background:${h.color}">
             </div>
           </div>
         </div>
@@ -677,13 +1113,53 @@ function showResult() {
     }).join("");
 
   document.getElementById("tieText").textContent = tied
-    ? "You have a strong connection to more than one house! The Sorting Hat chose your highest-ranked house."
-    : "The Sorting Hat has spoken. Welcome to " + house.name + "!";
+    ? "You have a strong connection to multiple houses! Your highest-ranked house has been selected."
+    : "Congratulations! Welcome to " + house.name + "!";
+
+  setTimeout(() => {
+    document.querySelectorAll(".score-fill").forEach(bar => {
+      bar.style.width = bar.dataset.width+"%";
+    });
+  },100);
+
+  playTone(500,.5);
+  setTimeout(() => playTone(700,.6),300);
+  setTimeout(() => playTone(950,.8),600);
 }
 
+// =============================
+// SHARE RESULTS
+// =============================
+
+function shareResult() {
+  const text =
+    "The Hogwarts Sorting Hat placed me in " +
+    winningHouse + "! 🪄 Which Hogwarts house are you?";
+
+  if(navigator.share) {
+    navigator.share({
+      title:"My Hogwarts House",
+      text:text
+    }).catch(() => {});
+  } else if(navigator.clipboard) {
+    navigator.clipboard.writeText(text)
+      .then(() => alert("Your result has been copied!"))
+      .catch(() => alert(text));
+  } else {
+    alert(text);
+  }
+}
+
+// =============================
+// RESTART
+// =============================
+
 function restart() {
-  document.getElementById("result").classList.add("hidden");
+  hideAll();
   document.getElementById("intro").classList.remove("hidden");
+
+  document.getElementById("result").style.borderColor = "#806c47";
+  document.getElementById("result").style.background = "";
 }
 
 </script>
